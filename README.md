@@ -1,21 +1,33 @@
-# Witnesses for Conjecture 7.4 of arXiv:2609.13764, m = 9
+# Conjecture 7.4 of arXiv:2609.13764 holds for m = 9
 
-Conjecture 7.4 of "Coincidences and Growth of Boxed Mesh Patterns" (Kitaev, Qiu, Xu, arXiv:2609.13764v1): for every pi in S_m there is a rho in S_(m-1) such that the strict interleaving J_rho(pi) = (2pi_1 - 1, 2rho_1, 2pi_2 - 1, ..., 2rho_(m-1), 2pi_m - 1) avoids Box(2143). The paper reports verification for m <= 8.
+A computational check of Conjecture 7.4 from *Coincidences and Growth of Boxed Mesh Patterns* (Kitaev, Qiu, Xu, [arXiv:2609.13764](https://arxiv.org/abs/2609.13764)). The paper verifies the conjecture for m ≤ 8. This repository covers m = 9.
+
+## Statement
+
+For every π ∈ S_m there is a ρ ∈ S_(m−1) such that
+
+J_ρ(π) = (2π₁ − 1, 2ρ₁, 2π₂ − 1, …, 2ρ_(m−1), 2π_m − 1)
+
+avoids the boxed mesh pattern Box(2143).
 
 ## Result
 
-For m = 9, every one of the 362,880 permutations pi has a rho in S_8 for which J_rho(pi) avoids Box(2143). `search9_results.tsv.gz` lists one working rho for each pi (columns: pi, status, first_rho).
+Every one of the 362,880 permutations in S_9 has such a ρ ∈ S_8. One witness per π is listed in `search9_results.tsv.gz`, with columns `pi`, `status` and `first_rho`.
 
-This does not prove the conjecture for general m. It is not peer reviewed. The code was written with AI assistance (GPT-6.2 Astra in OpenAI Codex).
+## Check it (about 30 seconds, Python standard library only)
 
-## Check it yourself (about 30 seconds)
+```bash
+gzip -dc search9_results.tsv.gz | python3 code/independent.py full
+```
 
-    gzip -dc search9_results.tsv.gz | python3 code/independent.py full
-
-`independent.py` uses only the Python standard library. It was written from the paper's definitions: Eq. 21 for J_rho(pi), and the direct bounding-rectangle definition of a boxed occurrence, not Theorem 3.2. It reproduces the paper's counts of Box(2143)-avoiders (23 at n = 4, 106 at n = 5) and the example J_21(231) = 34521.
+The checker was written separately from the search, directly from the paper's definitions (Eq. 21 and the bounding-rectangle definition of a boxed occurrence, not Theorem 3.2). It reproduces the paper's avoider counts (23 at n = 4, 106 at n = 5) and the example J_21(231) = 34521.
 
 ## Files
 
-- `search9_results.tsv.gz`: one row per pi in S_9.
-- `code/independent.py`: the separately written checker.
-- `code/search9.py`, `code/common.py`: the search that produced the table.
+- `search9_results.tsv.gz`: witness table
+- `code/independent.py`: independent checker
+- `code/search9.py`, `code/common.py`: search code
+
+## Limitations
+
+Covers m = 9 only and is not a proof for general m. Not peer reviewed. Code written with AI assistance (GPT-6.2 Astra in OpenAI Codex).
