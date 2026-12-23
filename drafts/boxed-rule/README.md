@@ -11,7 +11,7 @@ order with $b<a<d<c$ and no unselected entry between the outer
 positions with value strictly between $b$ and $c$. For $m=1$ the even word
 is empty. Sergey Kitaev, Dun Qiu and Chao Xu, *Coincidences and Growth
 of Boxed Mesh Patterns*, arXiv:2609.13764v1, §7, p. 19, equation (21)
-and Conjecture 7.4. [Paper](https://arxiv.org/html/2609.13764v1#S7) · [Exact source statement](../../targets/sergey-boxedmeshpatterns-7-4.md)
+and Conjecture 7.4. [Paper](https://arxiv.org/html/2609.13764v1#S7)
 
 **COMPUTER-CHECKED** on 2026-11-27. The arXiv submission history listed only
 v1. The OpenAlex record and its citing-works query both returned zero citing
